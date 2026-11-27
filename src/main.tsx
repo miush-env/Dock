@@ -38,7 +38,7 @@ createRoot(document.getElementById("root")!).render(
             }
           />
           <Route
-            path="/index"
+            path="/home"
             element={
               <ProtectedRoute>
                 <App />

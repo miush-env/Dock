@@ -14,11 +14,11 @@ function Index() {
       return;
     }
 
-    navigate("/index");
+    navigate("/home");
   }
 
   return (
-    <main className="flex flex-col justify-between h-screen  bg-[url('/bg-index.png')] bg-cover bg-center">
+    <main className="flex flex-col justify-between h-screen bg-[url('/bg-index.png')] bg-cover bg-center">
       <section className="flex-1 flex justify-center items-end relative">
         <DoorOpen className="absolute top-10 w-12 h-12 left-45 bg-amber-400 outline-2 outline-amber-500 p-2 rounded-full" />
         <Send className="absolute top-45 w-12 h-12 left-10 bg-amber-400 p-2 rounded-full" />
