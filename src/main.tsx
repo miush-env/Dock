@@ -1,7 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { BrowserRouter, Routes, Route } from "react-router";
-import { ClerkProvider, SignIn } from "@clerk/react";
+import { BrowserRouter, Routes, Route, useNavigate } from "react-router";
+import { ClerkProvider, SignIn, SignUp } from "@clerk/react";
 import { esES } from "@clerk/localizations";
 import { shadcn } from "@clerk/ui/themes";
 import { ProtectedRoute } from "@components/ProtectedRoute.tsx";
@@ -19,43 +19,106 @@ if (!PUBLISHABLE_KEY) {
   );
 }
 
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
+function ClerkProviderWithRoutes() {
+  const navigate = useNavigate();
+
+  const handleRouterPush = (to: string) => {
+    try {
+      const parsed = new URL(to, window.location.origin);
+      if (parsed.origin === window.location.origin) {
+        navigate(`${parsed.pathname}${parsed.search}${parsed.hash}`);
+        return;
+      }
+    } catch {
+      navigate(to);
+      return;
+    }
+    window.location.href = to;
+  };
+
+  const handleRouterReplace = (to: string) => {
+    try {
+      const parsed = new URL(to, window.location.origin);
+      if (parsed.origin === window.location.origin) {
+        navigate(`${parsed.pathname}${parsed.search}${parsed.hash}`, {
+          replace: true,
+        });
+        return;
+      }
+    } catch {
+      navigate(to, { replace: true });
+      return;
+    }
+    window.location.replace(to);
+  };
+
+  return (
     <ClerkProvider
       publishableKey={PUBLISHABLE_KEY || ""}
       localization={esES}
       appearance={{ theme: shadcn }}
+      routerPush={handleRouterPush}
+      routerReplace={handleRouterReplace}
+      signInUrl="/login"
+      signUpUrl="/sign-up"
+      signInFallbackRedirectUrl="/home"
+      signUpFallbackRedirectUrl="/home"
+      afterSignOutUrl="/"
     >
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route
-            path="/login"
-            element={
-              <main className="flex items-center justify-center h-screen">
-                <SignIn />
-              </main>
-            }
-          />
-          <Route
-            path="/home"
-            element={
-              <ProtectedRoute>
-                <App />
-              </ProtectedRoute>
-            }
-          />
+      <Routes>
+        <Route path="/" element={<Index />} />
+        <Route
+          path="/login/*"
+          element={
+            <main className="flex items-center justify-center min-h-dvh p-4">
+              <SignIn
+                path="/login"
+                routing="path"
+                signUpUrl="/sign-up"
+                fallbackRedirectUrl="/home"
+              />
+            </main>
+          }
+        />
+        <Route
+          path="/sign-up/*"
+          element={
+            <main className="flex items-center justify-center min-h-dvh p-4">
+              <SignUp
+                path="/sign-up"
+                routing="path"
+                signInUrl="/login"
+                fallbackRedirectUrl="/home"
+              />
+            </main>
+          }
+        />
+        <Route
+          path="/home"
+          element={
+            <ProtectedRoute>
+              <App />
+            </ProtectedRoute>
+          }
+        />
 
-          <Route
-            path="/room/:roomId"
-            element={
-              <ProtectedRoute>
-                <Room />
-              </ProtectedRoute>
-            }
-          />
-        </Routes>
-      </BrowserRouter>
+        <Route
+          path="/room/:roomId"
+          element={
+            <ProtectedRoute>
+              <Room />
+            </ProtectedRoute>
+          }
+        />
+      </Routes>
     </ClerkProvider>
+  );
+}
+
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <BrowserRouter>
+      <ClerkProviderWithRoutes />
+    </BrowserRouter>
   </StrictMode>,
 );
