@@ -217,3 +217,10 @@
   background-size: cover;
   backgound-position: center;
 }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
