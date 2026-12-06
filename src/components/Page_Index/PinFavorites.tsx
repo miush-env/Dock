@@ -25,7 +25,7 @@ function PinFavorites({ favorites }: { favorites: fav[] }) {
               className="flex flex-col items-center justify-center bg-amber-200/50 rounded-md w-21 h-20"
             >
               <Folder className="fill-amber-400 stroke-amber-600" />
-              <span className="text-sm font-semibold">
+              <span className="text-sm font-semibold text-black">
                 {fav ? fav.name.slice(0, 10) : index}
               </span>
             </li>

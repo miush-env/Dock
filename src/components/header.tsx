@@ -60,7 +60,7 @@ export default function Header() {
   };
 
   return (
-    <header className="flex justify-between items-center w-full px-6 sm:px-10 border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-[#0b0f17]/80 backdrop-blur-md fixed top-0 left-0 right-0 z-50 h-16 transition-colors duration-200">
+    <header className="flex justify-between items-center w-full px-6 pt-8 sm:px-10 border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-[#0b0f17]/80 backdrop-blur-md fixed top-0 left-0 right-0 z-50 h-20 transition-colors duration-200">
       <a href="/" className="flex items-center gap-2.5">
         <div className="w-12 h-12 flex items-center justify-center text-white dark:text-slate-900">
           <img src="/petAppSVG-pos2.svg" alt="pet app logo" />

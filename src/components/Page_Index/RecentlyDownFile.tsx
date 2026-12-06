@@ -84,7 +84,7 @@ function RecentlyDownFile({
 
   return (
     <section>
-      <ScrollArea className="h-[63vh] w-full">
+      <ScrollArea className="h-[60vh] w-full">
         <Table className="bg-white w-full">
           <TableBody>
             {recently_downloaded.map((f, index) => {
@@ -119,7 +119,7 @@ function RecentlyDownFile({
                     </AttachmentMedia>
                   </TableCell>
                   <TableCell className="flex flex-col">
-                    <span className="font-poppins font-medium text-sm">
+                    <span className="font-poppins font-medium text-sm text-black">
                       {f.fileName}
                     </span>
                     <span className="font-roboto text-xs text-gray-600">

@@ -151,7 +151,7 @@ function App() {
     <div className="fixed inset-0 w-full h-dvh flex flex-col items-center overflow-hidden touch-none  bg-[url('/bg-gradient.png')] bg-cover bg-center">
       <Header />
 
-      <main className="relative pt-20 px-4 w-full flex-1">
+      <main className="relative pt-24 px-4 w-full flex-1">
         <PinFavorites favorites={favorites_pin} />
         <article>
           <RecentlyDownFile recently_downloaded={recently_downloaded} />
